@@ -33,6 +33,7 @@
 #include <WebCore/ShapeOutsideInfo.h>
 #include <WebCore/StyleUnevaluatedCalculation.h>
 #include <wtf/TypeCasts.h>
+#include <cmath>
 
 namespace WebCore {
 
@@ -661,7 +662,7 @@ protected:
 
     void constrainIntrinsicLogicalWidthsByMinMax(LayoutUnit& minIntrinsicLogicalWidth, LayoutUnit& maxIntrinsicLogicalWidth) const;
 
-    bool isAspectRatioDegenerate(double aspectRatio) const { return !aspectRatio || isnan(aspectRatio); }
+    bool isAspectRatioDegenerate(double aspectRatio) const { return !aspectRatio || std::isnan(aspectRatio); }
 
     LayoutUnit fillAvailableMeasure(LayoutUnit availableLogicalWidth) const;
     LayoutUnit fillAvailableMeasure(LayoutUnit availableLogicalWidth, LayoutUnit& marginStart, LayoutUnit& marginEnd) const;

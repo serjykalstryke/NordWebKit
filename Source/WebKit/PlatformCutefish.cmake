@@ -218,3 +218,10 @@ install(DIRECTORY "${JavaScriptCore_FRAMEWORK_HEADERS_DIR}/JavaScriptCore"
     DESTINATION "${CMAKE_INSTALL_FULL_INCLUDEDIR}/cutefish-webkit"
     FILES_MATCHING PATTERN "*.h"
 )
+
+# Retain the direct atomic runtime dependency on Linux.
+if (CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    target_link_options(WebKit PRIVATE
+        "LINKER:--push-state,--no-as-needed,-l:libatomic.so.1,--pop-state"
+    )
+endif ()

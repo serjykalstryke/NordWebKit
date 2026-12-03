@@ -29,6 +29,7 @@
 
 #include "Cookie.h"
 
+#include <cmath>
 #include <wtf/DateMath.h>
 #include <wtf/WallTime.h>
 #include <wtf/text/MakeString.h>
@@ -84,7 +85,7 @@ bool domainMatch(const String& cookieDomain, const String& host)
 static std::optional<double> parseExpiresMS(std::span<const Latin1Character> expires)
 {
     double tmp = parseDate(expires);
-    if (isnan(tmp))
+    if (std::isnan(tmp))
         return { };
 
     return std::optional<double> {tmp};
